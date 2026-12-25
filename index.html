@@ -328,6 +328,40 @@ table.ca tr:hover td{background:var(--papel-2)}
 .results .ri.kb{background:var(--verde-claro)}
 .results .ri mark{background:var(--ocre-suave);color:inherit;padding:0 1px;border-radius:2px}
 </style>
+
+<style>
+/* ---------- Inicio rediseñado (search-first) ---------- */
+#home-landing{max-width:1020px;margin:0 auto;padding:4px 4px 10px}
+.home-hero{text-align:center;padding:40px 10px 24px}
+.hero-emblem{width:66px;height:66px;margin:0 auto 14px;display:block}
+.hero-h{font-family:var(--serif);font-size:28px;line-height:1.15;margin:0 0 10px;color:var(--verde)}
+.hero-lead{font-size:15px;color:var(--gris);max-width:560px;margin:0 auto 22px;line-height:1.5}
+.hero-search{max-width:620px;margin:0 auto}
+.hero-search input{width:100%;padding:16px 18px 16px 50px;font-size:16px;border:2px solid var(--linea);border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(21,57,44,.07);color:var(--tinta)}
+.hero-search input:focus{outline:none;border-color:var(--verde-2);box-shadow:0 0 0 3px rgba(35,85,63,.14)}
+.hero-search .ico{position:absolute;left:18px;top:29px;transform:translateY(-50%);font-size:19px;color:var(--gris);pointer-events:none}
+.hero-search .results{position:absolute;left:0;right:0;z-index:30;text-align:left;box-shadow:0 10px 26px rgba(0,0,0,.14);max-height:360px;overflow:auto}
+.hero-stats{margin:18px auto 0;font-size:12.5px;color:var(--gris);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.hero-stats b{color:var(--verde-2);font-size:15px}
+.hero-stats .d{width:4px;height:4px;border-radius:50%;background:var(--linea);display:inline-block}
+.home-sectitle{text-align:center;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gris);margin:16px 0 16px}
+.home-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hcard{background:#fbfcf7;border:1px solid var(--linea);border-radius:16px;padding:18px 18px 20px;border-top:4px solid var(--ocre)}
+.hcard.hc2{border-top-color:var(--verde-2)} .hcard.hc3{border-top-color:var(--rojo)}
+.hcard h3{font-family:var(--serif);margin:0 0 3px;font-size:17px;color:var(--verde);display:flex;align-items:center;gap:9px}
+.hcard h3 svg{width:21px;height:21px;color:var(--verde-2);flex:none}
+.hc-sub{font-size:12px;color:var(--gris);margin-bottom:13px}
+.hc-chips{display:flex;flex-wrap:wrap;gap:7px}
+.hc-chip{font-size:12.5px;padding:6px 12px;border-radius:20px;background:var(--papel-2);color:var(--tinta);border:1px solid var(--linea);cursor:pointer;font-weight:500}
+.hc-chip:hover{border-color:var(--verde-2);background:#fff}
+.hc-chip b{color:var(--verde-2);margin-left:3px}
+.hc-chip.cat-ep{background:#d81e05;color:#fff;border:0;font-weight:600} .hc-chip.cat-ep:hover{background:#bb1a04}
+.hc-chip.cat-vu{background:var(--ambar);color:#1a1a1a;border:0;font-weight:600}
+.hc-select{width:100%;padding:11px 12px;border:1.5px solid var(--linea);border-radius:10px;font-size:13.5px;background:var(--papel);color:var(--tinta);cursor:pointer}
+.home-info{max-width:760px;margin:24px auto 0;text-align:center;font-size:12px;color:#5c4310;background:var(--ocre-suave);border:1px solid #d8c187;border-radius:10px;padding:10px 14px;line-height:1.5}
+.home-info a{color:#6a4a12;font-weight:700}
+@media(max-width:760px){.home-cards{grid-template-columns:1fr}.hero-h{font-size:23px}}
+</style>
 </head>
 <body>
 
@@ -350,7 +384,7 @@ table.ca tr:hover td{background:var(--papel-2)}
       </svg>
       <div>
         <h1>IberProtege</h1>
-        <div class="sub">Estatus de protección · fauna y flora ibérica · v44</div>
+        <div class="sub">Estatus de protección · fauna y flora ibérica · v45</div>
         <div class="ses">Sylvestris Environmental Solutions</div>
       </div>
     </div>
@@ -360,7 +394,7 @@ table.ca tr:hover td{background:var(--papel-2)}
 
 <nav class="tabs">
   <div class="tabs-inner" id="tabs">
-    <button data-tab="explorar" class="active">Buscar / Explorar</button>
+    <button data-tab="explorar" class="active">Inicio</button>
     <button data-tab="ficha" id="tab-ficha" style="display:none">Ficha</button>
     <button data-tab="legislacion">Legislación</button>
     <button data-tab="estadisticas">Estadísticas</button>
@@ -374,29 +408,74 @@ table.ca tr:hover td{background:var(--papel-2)}
 
   <!-- ============ EXPLORAR ============ -->
   <section id="view-explorar">
-    <div class="layout">
-      <aside class="col-nav">
-        <div class="search-box">
+
+    <!-- ===== INICIO (pantalla de búsqueda) ===== -->
+    <div id="home-landing">
+      <div class="home-hero">
+        <svg class="hero-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema IberProtege">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#b07d2b" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="41" fill="#15392c"/>
+      <path d="M26 44 q-3 6 2 9 q6 4 5 9 q4 2 9 1 q7 3 14 0 q9 1 13 -5 q5 -4 2 -10 q3 -7 -4 -9 q-9 -6 -22 -4 q-12 -1 -18 3 q-9 1 -10 5 q1 2 4 1z" fill="#1f4a38" opacity=".55"/>
+      <path d="M50 24 C40 36 40 52 50 64 C60 52 60 36 50 24 Z" fill="#cfe0d2"/>
+      <path d="M50 27 L50 61" stroke="#15392c" stroke-width="1.6"/>
+      <path d="M50 38 L44 34 M50 38 L56 34 M50 46 L43 42 M50 46 L57 42 M50 54 L45 51 M50 54 L55 51" stroke="#15392c" stroke-width="1.1" fill="none"/>
+      <path d="M64 40 C72 48 70 64 56 72 C58 60 56 50 64 40 Z" fill="#b07d2b"/>
+      <path d="M63 44 L58 68" stroke="#15392c" stroke-width="1.2"/>
+    </svg>
+        <h2 class="hero-h">Consulta el estatus de protección<br>de cualquier especie ibérica</h2>
+        <p class="hero-lead">Escribe un nombre común o científico y accede a su ficha: protección internacional, europea, estatal, autonómica y categoría UICN.</p>
+        <div class="search-box hero-search">
           <span class="ico">⌕</span>
-          <input id="search" type="text" placeholder="Buscar por nombre común o científico…" autocomplete="off">
+          <input id="search" type="text" placeholder="Lince ibérico, Abies pinsapo, águila imperial…" autocomplete="off">
           <div id="results" class="results hidden"></div>
         </div>
-        <div style="height:16px"></div>
-        <div class="tree" id="tree"></div>
-      </aside>
-      <main>
-        <div class="aviso" style="margin-bottom:14px"><b>Base consolidada v44 — 4.176 táxones · normativa revisada a 24/12/2026.</b> Cargados: LESRPE/CEEA (RD 139/2011, cons. 19/10/2026), Catálogo de Exóticas Invasoras (RD 630/2013, cons. 19/10/2026), lista EEI de la Unión, Directivas Hábitats y Aves, Convenios de Berna y Bonn/CMS (COP15), CITES (CoP20), categorías de la UICN (global y europea) y del Libro Rojo de las Aves de España, y los catálogos de las 17 comunidades autónomas. <b>Novedades:</b> 81 especies que tenían dos fichas ya tienen una sola (v43); Orden TED/1096/2026 (especies nuevas en el listado estatal y cambios de categoría), anexo de La Rioja según la Ley 2/2025, flora de Cataluña según la Resolución ACC/3929/2023, Canarias con los Decretos 20/2014 y 60/2020, País Vasco hasta 2022 y Baleares hasta 2024; las rapaces y los pájaros insectívoros pasan a su anexo correcto de Berna, y las invasoras indican ahora <b>en qué territorio</b> lo son. Consulte la pestaña «Legislación» para el detalle normativo y «Acerca de» para el histórico de versiones.</div>
-        <h2 class="panel-title" id="list-title">Especies protegidas (base consolidada)</h2>
-        <div class="expl-filtros" id="expl-filtros">
-          <input id="f-text" type="text" placeholder="Filtrar la lista (científico, común o familia)…" autocomplete="off">
-          <select id="f-reino"><option value="">Reino: todos</option><option value="fauna">Fauna</option><option value="flora">Flora / algas / hongos</option></select>
-          <select id="f-estatus"><option value="">Estatus: cualquiera</option><option value="ceea-ep">CEEA · En peligro</option><option value="ceea-vu">CEEA · Vulnerable</option><option value="lesrpe">LESRPE</option><option value="eei">EEI (estatal)</option><option value="auto">Con protección autonómica</option></select>
-          <span class="f-count" id="f-count"></span><span style="flex:1"></span>
-          <button class="btn-mini" id="f-help" title="Cómo usar los filtros y la exportación" onclick="openGuia('g-explorar')">? Guía</button><button class="btn-mini" id="f-csv">⤓ Lista CSV</button><button class="btn-mini" id="f-xlsx">⤓ Lista XLSX</button>
+        <div class="hero-stats"><span><b>4.176</b> especies</span><span class="d"></span><span>1.410 fauna</span><span class="d"></span><span>2.766 flora</span><span class="d"></span><span>normativa revisada 24/12/2026</span></div>
+      </div>
+
+      <div class="home-sectitle">— o explora por —</div>
+      <div class="home-cards">
+        <div class="hcard hc1">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg> Grupo</h3>
+          <div class="hc-sub">Fauna y flora por grandes grupos</div>
+          <div class="hc-chips" id="hc-grupos"></div>
         </div>
-        <div id="cards" class="cards"></div>
-      </main>
+        <div class="hcard hc2">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> Comunidad autónoma</h3>
+          <div class="hc-sub">Catálogo de cada una de las comunidades</div>
+          <select class="hc-select" id="hc-ccaa"><option value="">Elegir comunidad autónoma…</option></select>
+        </div>
+        <div class="hcard hc3">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 7.7-7 9-4-1.3-7-4.4-7-9V6l7-3Z"/><path d="M12 8.5v4"/><circle cx="12" cy="15.6" r=".4" fill="currentColor"/></svg> Categoría de amenaza</h3>
+          <div class="hc-sub">Especies según su grado de protección</div>
+          <div class="hc-chips" id="hc-cats"></div>
+        </div>
+      </div>
+
+      <div class="home-info">ℹ Base consolidada desde fuentes oficiales: LESRPE/CEEA, CITES, Directivas de la UE, convenios internacionales, los 17 catálogos autonómicos y la UICN. <a href="#" onclick="var b=document.querySelector('[data-tab=acerca]'); if(b)b.click(); return false;">Ver detalle y metodología en «Acerca de» →</a></div>
     </div>
+
+    <!-- ===== LISTADO (resultados) ===== -->
+    <div id="home-results" class="hidden">
+      <button class="btn ghost" id="back-home" style="margin-bottom:14px">← Volver al inicio</button>
+      <div class="layout">
+        <aside class="col-nav">
+          <div class="tree" id="tree"></div>
+        </aside>
+        <main>
+          <h2 class="panel-title" id="list-title">Especies protegidas</h2>
+          <div class="expl-filtros" id="expl-filtros">
+            <input id="f-text" type="text" placeholder="Filtrar la lista (científico, común o familia)…" autocomplete="off">
+            <select id="f-reino"><option value="">Reino: todos</option><option value="fauna">Fauna</option><option value="flora">Flora / algas / hongos</option></select>
+            <select id="f-estatus"><option value="">Estatus: cualquiera</option><option value="ceea-ep">CEEA · En peligro</option><option value="ceea-vu">CEEA · Vulnerable</option><option value="lesrpe">LESRPE</option><option value="eei">EEI (estatal)</option><option value="auto">Con protección autonómica</option></select>
+            <span class="f-count" id="f-count"></span><span style="flex:1"></span>
+            <button class="btn-mini" id="f-help" title="Cómo usar los filtros y la exportación" onclick="openGuia('g-explorar')">? Guía</button><button class="btn-mini" id="f-csv">⤓ Lista CSV</button><button class="btn-mini" id="f-xlsx">⤓ Lista XLSX</button>
+          </div>
+          <div id="cards" class="cards"></div>
+          <div id="load-more-wrap" class="hidden" style="text-align:center;margin-top:18px"><button class="btn" id="load-more">Cargar más</button></div>
+        </main>
+      </div>
+    </div>
+
   </section>
 
   <!-- ============ FICHA ============ -->
@@ -791,7 +870,7 @@ table.ca tr:hover td{background:var(--papel-2)}
       <p>Herramienta de consulta del estatus de protección de la fauna y flora ibéricas, desarrollada para <b>Sylvestris Environmental Solutions (SES)</b>. Reúne, por especie, las categorías de protección en los ámbitos <b>internacional</b> (Berna, Bonn/CMS, CITES), <b>europeo</b> (Directiva Aves, Directiva Hábitats, Reglamento EEI), <b>estatal</b> (Ley 42/2007, LESRPE y Catálogo Español de Especies Amenazadas, Catálogo de Exóticas Invasoras) y <b>autonómico</b>, además de las categorías de conservación de la <b>UICN</b> (Lista Roja global y europea) y del Libro Rojo de las Aves de España.</p>
 
       <h2 style="font-size:17px;margin-top:22px">Sobre los datos y su validación</h2>
-      <p>Esta versión (v44) integra la <b>base consolidada de especies protegidas de España</b> (4.176 táxones) generada de forma programada a partir de los ficheros oficiales: LESRPE y Catálogo Español de Especies Amenazadas (RD 139/2011, consolidado 19/10/2026), Catálogo Español de Especies Exóticas Invasoras (RD 630/2013, consolidado 19/10/2026), lista de EEI de la Unión (Reglamento 1143/2014), Directiva Hábitats (92/43/CEE) y Directiva Aves (2009/147/CE) a escala estatal, Convenios de Berna y Bonn/CMS, CITES (Reglamento (CE) 338/97 con Anexos A-D, más el Reglamento (CE) 865/2006 de aplicación — 237 táxones con regla CITES contrastada con la fuente primaria, incluidas las 3 incorporaciones posteriores a 1997: <i>Carcharodon carcharias</i>, <i>Cetorhinus maximus</i> y <i>Mobula mobular</i>), categorías de la Lista Roja de la UICN (global y europea) y del Libro Rojo de las Aves de España (2021), y el Catálogo Andaluz de Especies Amenazadas. El recuento baja de 1.534 a 1.495 táxones por la fusión de 39 pares de registros que resultaron ser el mismo taxón bajo nomenclatura distinta (antigua/vigente); el nombre antiguo se conserva entre paréntesis en el campo de nombre científico. En v13 el total asciende a 1.742 táxones tras integrar el Catálogo de Aragón (+247), y en v14 a 2.014 tras integrar el Catàleg de fauna de Cataluña (+272); en v15 a 2.132 al añadir la flora amenazada de Cataluña (Decret 172/2008, +118); en v16 a 2.267 con la flora estrictamente protegida (Annex 3 PEIN, +135); en v17 a 2.599 con el Catálogo Valenciano (Orden 2/2022, +332); en v19 a 2.646 con el Catàleg Balear (Illes Balears, +47); en v20 a 2.813 con el Catálogo Canario (Ley 4/2010, +167); en v21 a 2.841 con el Catálogo Regional de Cantabria (Decreto 120/2008, +28); y en v22 a 2.999 con el Listado Riojano de Especies en Régimen de Protección Especial y el Catálogo Riojano de Especies Amenazadas (Anexo de la Ley 2/2023 de La Rioja, +158); y en v23 a 3.103 con el Catálogo Regional de Especies Amenazadas de Extremadura (Decreto 37/2001, red. Decreto 78/2018, +104); y en v24 a 3.303 con el Catálogo de Especies Amenazadas de la Región de Murcia (fauna Ley 7/1995 y flora Decreto 50/2003, +200); y en v25 a 3.589 con el Catálogo Regional de Especies Amenazadas de Castilla-La Mancha (Decreto 33/1998 red. 200/2001, +286); y en v26 a 3.634 con el Catálogo Regional de Especies Amenazadas de la Comunidad de Madrid (Decreto 18/1992, +45); y en v27 a 3.741 con el Catálogo Vasco de Especies Amenazadas (Decreto 167/1996, anexo 2011 mod. 2013, +107); y en v28 se mantiene en 3.741 al integrar la fauna vertebrada de Asturias (Decreto 32/1990, 20 táxones ya presentes, sin altas); y en v29 asciende a 3.754 con la flora amenazada de Asturias (Decreto 65/1995, +13 altas); y en v30 asciende a 3.822 con la flora silvestre protegida de Navarra (Decreto Foral 10/2023, +68 altas, incluido el Listado en Régimen de Protección Especial); y en v31 asciende a 3.927 con la flora protegida de Castilla y León (Decreto 63/2007, +105 altas; nuevas categorías «De atención preferente» y «Con aprovechamiento regulado» del Inventario regional, Ley 4/2015); y en v32 asciende a 3.989 con el Catálogo galego de especies ameazadas (Decreto 88/2007, mod. 167/2011, +62 altas de fauna y flora), con lo que las 17 comunidades autónomas quedan representadas; y en v33 asciende a 3.993 con la fauna vertebrada de Navarra (Decreto Foral 563/1995, +5 altas) y la fusión de un duplicado de <i>Miniopterus schreibersii</i>; y en v42 a 4.257 con la revisión completa de la normativa a 24/12/2026, y en v43 baja a 4.176 al unir 81 especies que tenían dos fichas. Base ordenada alfabéticamente. <b>Cobertura autonómica completa:</b> las 17 comunidades autónomas con sus catálogos vigentes integrados (la fauna de Castilla y León aplica directamente el CEEA estatal, sin catálogo propio). <b>Novedad v34:</b> cada ficha muestra una <b>fotografía</b> de la especie obtenida de Wikimedia Commons con su <b>autoría y licencia</b> visibles (y en los PDF que se imprimen); requieren conexión a internet, mientras que el resto de la aplicación sigue funcionando sin conexión. <b>Antes de cualquier uso pericial o normativo, valide el dato contra la fuente oficial</b>, ya que catálogos y listados se actualizan de forma continua.</p>
+      <p>Esta versión (v45) integra la <b>base consolidada de especies protegidas de España</b> (4.176 táxones) generada de forma programada a partir de los ficheros oficiales: LESRPE y Catálogo Español de Especies Amenazadas (RD 139/2011, consolidado 19/10/2026), Catálogo Español de Especies Exóticas Invasoras (RD 630/2013, consolidado 19/10/2026), lista de EEI de la Unión (Reglamento 1143/2014), Directiva Hábitats (92/43/CEE) y Directiva Aves (2009/147/CE) a escala estatal, Convenios de Berna y Bonn/CMS, CITES (Reglamento (CE) 338/97 con Anexos A-D, más el Reglamento (CE) 865/2006 de aplicación — 237 táxones con regla CITES contrastada con la fuente primaria, incluidas las 3 incorporaciones posteriores a 1997: <i>Carcharodon carcharias</i>, <i>Cetorhinus maximus</i> y <i>Mobula mobular</i>), categorías de la Lista Roja de la UICN (global y europea) y del Libro Rojo de las Aves de España (2021), y el Catálogo Andaluz de Especies Amenazadas. El recuento baja de 1.534 a 1.495 táxones por la fusión de 39 pares de registros que resultaron ser el mismo taxón bajo nomenclatura distinta (antigua/vigente); el nombre antiguo se conserva entre paréntesis en el campo de nombre científico. En v13 el total asciende a 1.742 táxones tras integrar el Catálogo de Aragón (+247), y en v14 a 2.014 tras integrar el Catàleg de fauna de Cataluña (+272); en v15 a 2.132 al añadir la flora amenazada de Cataluña (Decret 172/2008, +118); en v16 a 2.267 con la flora estrictamente protegida (Annex 3 PEIN, +135); en v17 a 2.599 con el Catálogo Valenciano (Orden 2/2022, +332); en v19 a 2.646 con el Catàleg Balear (Illes Balears, +47); en v20 a 2.813 con el Catálogo Canario (Ley 4/2010, +167); en v21 a 2.841 con el Catálogo Regional de Cantabria (Decreto 120/2008, +28); y en v22 a 2.999 con el Listado Riojano de Especies en Régimen de Protección Especial y el Catálogo Riojano de Especies Amenazadas (Anexo de la Ley 2/2023 de La Rioja, +158); y en v23 a 3.103 con el Catálogo Regional de Especies Amenazadas de Extremadura (Decreto 37/2001, red. Decreto 78/2018, +104); y en v24 a 3.303 con el Catálogo de Especies Amenazadas de la Región de Murcia (fauna Ley 7/1995 y flora Decreto 50/2003, +200); y en v25 a 3.589 con el Catálogo Regional de Especies Amenazadas de Castilla-La Mancha (Decreto 33/1998 red. 200/2001, +286); y en v26 a 3.634 con el Catálogo Regional de Especies Amenazadas de la Comunidad de Madrid (Decreto 18/1992, +45); y en v27 a 3.741 con el Catálogo Vasco de Especies Amenazadas (Decreto 167/1996, anexo 2011 mod. 2013, +107); y en v28 se mantiene en 3.741 al integrar la fauna vertebrada de Asturias (Decreto 32/1990, 20 táxones ya presentes, sin altas); y en v29 asciende a 3.754 con la flora amenazada de Asturias (Decreto 65/1995, +13 altas); y en v30 asciende a 3.822 con la flora silvestre protegida de Navarra (Decreto Foral 10/2023, +68 altas, incluido el Listado en Régimen de Protección Especial); y en v31 asciende a 3.927 con la flora protegida de Castilla y León (Decreto 63/2007, +105 altas; nuevas categorías «De atención preferente» y «Con aprovechamiento regulado» del Inventario regional, Ley 4/2015); y en v32 asciende a 3.989 con el Catálogo galego de especies ameazadas (Decreto 88/2007, mod. 167/2011, +62 altas de fauna y flora), con lo que las 17 comunidades autónomas quedan representadas; y en v33 asciende a 3.993 con la fauna vertebrada de Navarra (Decreto Foral 563/1995, +5 altas) y la fusión de un duplicado de <i>Miniopterus schreibersii</i>; y en v42 a 4.257 con la revisión completa de la normativa a 24/12/2026, y en v43 baja a 4.176 al unir 81 especies que tenían dos fichas. Base ordenada alfabéticamente. <b>Cobertura autonómica completa:</b> las 17 comunidades autónomas con sus catálogos vigentes integrados (la fauna de Castilla y León aplica directamente el CEEA estatal, sin catálogo propio). <b>Novedad v34:</b> cada ficha muestra una <b>fotografía</b> de la especie obtenida de Wikimedia Commons con su <b>autoría y licencia</b> visibles (y en los PDF que se imprimen); requieren conexión a internet, mientras que el resto de la aplicación sigue funcionando sin conexión. <b>Antes de cualquier uso pericial o normativo, valide el dato contra la fuente oficial</b>, ya que catálogos y listados se actualizan de forma continua.</p>
 
       <h2 style="font-size:17px;margin-top:22px">Cómo ampliar la base de datos</h2>
       <p>Las especies están en el array <code>ESPECIES</code> dentro del propio archivo HTML, con una estructura comentada. Para añadir una especie, copie un bloque existente del mismo grupo y edite sus campos. La nomenclatura científica conviene contrastarla con <a href="https://iberfauna.mncn.csic.es/" target="_blank" rel="noopener">IberFauna</a> (fauna) y <a href="http://www.floraiberica.es/" target="_blank" rel="noopener">Flora Iberica</a> (flora).</p>
@@ -826,7 +905,7 @@ table.ca tr:hover td{background:var(--papel-2)}
         <p><b>Naturaleza de la información y responsabilidad.</b> El contenido se ofrece con finalidad informativa y divulgativa. Pese al contraste con las fuentes oficiales, pueden existir errores u omisiones, y la normativa se actualiza de forma continua. Antes de cualquier uso pericial, administrativo o normativo, verifique el dato contra la fuente oficial vigente (BOE, DOUE y boletines autonómicos). El autor no asume responsabilidad por el uso que terceros hagan de esta información.</p>
         <p><b>Fuentes normativas.</b> Los textos legales citados (internacionales, europeos, estatales y autonómicos) son titularidad de los organismos públicos correspondientes y se recogen con fines informativos. El detalle de cada norma figura en la pestaña «Legislación» y en la «Bibliografía».</p>
         <p><b>Fotografías.</b> Las imágenes de las fichas proceden de <b>Wikimedia Commons</b> y se muestran en cada ficha con su <b>autoría</b> y su <b>licencia</b> específica (Creative Commons o dominio público). Cada fotografía es titularidad de su autor y está sujeta a su propia licencia; no forma parte de los contenidos propios de IberProtege ni de Sylvestris Environmental Solutions. Si es usted titular de una imagen y desea su retirada, puede solicitarlo.</p>
-        <p class="src" style="margin-top:14px">IberProtege · Sylvestris Environmental Solutions · v44 (branding y aviso legal) · base de datos v36 (4.176 táxones), normativa revisada a 24/12/2026.</p>
+        <p class="src" style="margin-top:14px">IberProtege · Sylvestris Environmental Solutions · v45 (inicio rediseñado; v44 branding) · base de datos v36 (4.176 táxones), normativa revisada a 24/12/2026.</p>
       </div>
 
     </section>
@@ -901,7 +980,7 @@ table.ca tr:hover td{background:var(--papel-2)}
     <div class="syl-logo foot-logo" role="img" aria-label="Sylvestris Environmental Solutions"></div>
     <div class="foot-txt">
       <div class="foot-copy">© 2026 Juan Pérez Díaz · Sylvestris Environmental Solutions · Todos los derechos reservados.</div>
-      <div>IberProtege v44 · Base consolidada del estatus de protección de la biodiversidad ibérica. Datos a título orientativo: verifique siempre contra la fuente oficial (BOE / DOUE / boletines autonómicos). · <a href="#" onclick="var b=document.querySelector('[data-tab=acerca]'); if(b)b.click(); var e=document.getElementById('aviso-legal'); if(e){setTimeout(function(){e.scrollIntoView();},60);} return false;">Autoría y aviso legal</a></div>
+      <div>IberProtege v45 · Base consolidada del estatus de protección de la biodiversidad ibérica. Datos a título orientativo: verifique siempre contra la fuente oficial (BOE / DOUE / boletines autonómicos). · <a href="#" onclick="var b=document.querySelector('[data-tab=acerca]'); if(b)b.click(); var e=document.getElementById('aviso-legal'); if(e){setTimeout(function(){e.scrollIntoView();},60);} return false;">Autoría y aviso legal</a></div>
     </div>
   </div>
 </footer>
@@ -983,7 +1062,7 @@ document.querySelectorAll("#tabs button").forEach(b=>{
 function openGuia(a){ showTab("guia"); if(a){ const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),80); } }
 
 /* --- Árbol de grupos --- */
-let grupoSel=null;
+let grupoSel=null, caSel="";
 function buildTree(){
   let html="";
   for(const reino of ["fauna","flora"]){
@@ -995,7 +1074,7 @@ function buildTree(){
   }
   $("#tree").innerHTML=html;
   document.querySelectorAll("#tree .grupo").forEach(el=>{
-    el.onclick=()=>{ grupoSel=el.dataset.g; renderList(); 
+    el.onclick=()=>{ grupoSel=el.dataset.g; caSel=""; renderList(); 
       document.querySelectorAll("#tree .grupo").forEach(x=>x.classList.toggle("sel",x===el)); };
   });
 }
@@ -1010,15 +1089,22 @@ function miniChips(e){
   if(e.uicn && (e.uicn.espana||e.uicn.europa)) c.push(`<span title="${e.uicn.espana?"Libro Rojo de las Aves de España (2021)":"Lista Roja europea de la UICN"}">${uicnBadge(e.uicn.espana||e.uicn.europa,true)}</span>`);
   return c.join("");
 }
-function renderList(){
-  const lista = filteredList();
-  $("#list-title").textContent = grupoSel ? grupoNombre(grupoSel) : "Base consolidada de especies protegidas";
-  { const fc=document.getElementById("f-count"); if(fc) fc.textContent = lista.length.toLocaleString("es-ES")+" táxones"; }
-  if(lista.length===0){
-    $("#cards").innerHTML=`<div class="empty-note">Sin registros para <b>${grupoNombre(grupoSel)}</b>. Este grupo existe en la estructura y puede poblarse añadiendo especies al array <code>ESPECIES</code>.</div>`;
-    return;
-  }
-  $("#cards").innerHTML = lista.map(e=>`
+let _flist=[], _page=1; const _PAGE=120;
+function _listTitle(){
+  if(grupoSel) return grupoNombre(grupoSel);
+  if(caSel) return "Comunidad autónoma · "+caSel;
+  const s=document.getElementById("f-estatus"), est=s?s.value:"";
+  const M={"ceea-ep":"En peligro de extinción (CEEA)","ceea-vu":"Vulnerable (CEEA)","lesrpe":"Régimen de Protección Especial (LESRPE)","eei":"Exóticas invasoras (estatal)","auto":"Con protección autonómica"};
+  if(est&&M[est]) return M[est];
+  return "Todas las especies";
+}
+function renderList(){ _flist=filteredList(); _page=1; $("#list-title").textContent=_listTitle(); paintCards(); }
+function paintCards(){
+  const fc=document.getElementById("f-count"); if(fc) fc.textContent=_flist.length.toLocaleString("es-ES")+" táxones";
+  const w=document.getElementById("load-more-wrap");
+  if(_flist.length===0){ $("#cards").innerHTML=`<div class="empty-note">Sin registros que coincidan con el filtro actual.</div>`; if(w) w.classList.add("hidden"); return; }
+  const slice=_flist.slice(0,_page*_PAGE);
+  $("#cards").innerHTML = slice.map(e=>`
     <div class="card" data-id="${e.id}">
       <div class="sci">${e.cientifico}</div>
       <div class="com">${e.comun[0]||'<span class="na">Sin nombre común registrado</span>'}</div>
@@ -1026,7 +1112,31 @@ function renderList(){
       <div class="mini">${miniChips(e)}</div>
     </div>`).join("");
   document.querySelectorAll("#cards .card").forEach(c=>c.onclick=()=>openFicha(c.dataset.id));
+  const rest=_flist.length-slice.length;
+  if(w){ w.classList.toggle("hidden",rest<=0); const lm=document.getElementById("load-more"); if(lm) lm.textContent=`Cargar más (${rest.toLocaleString("es-ES")} restantes)`; }
 }
+function loadMore(){ _page++; paintCards(); }
+
+/* --- Inicio (search-first) --- */
+function _resetFiltros(){ grupoSel=null; caSel=""; ["f-text","f-reino","f-estatus"].forEach(id=>{const el=document.getElementById(id); if(el) el.value="";}); document.querySelectorAll("#tree .grupo").forEach(x=>x.classList.remove("sel")); }
+function showResults(){ var l=document.getElementById("home-landing"), r=document.getElementById("home-results"); if(l)l.classList.add("hidden"); if(r)r.classList.remove("hidden"); window.scrollTo(0,0); }
+function showLanding(){ var l=document.getElementById("home-landing"), r=document.getElementById("home-results"); if(r)r.classList.add("hidden"); if(l)l.classList.remove("hidden"); window.scrollTo(0,0); }
+function enterByGroup(g){ _resetFiltros(); grupoSel=g; document.querySelectorAll("#tree .grupo").forEach(x=>x.classList.toggle("sel",x.dataset.g===g)); showResults(); renderList(); }
+function enterByCCAA(ca){ _resetFiltros(); caSel=ca; showResults(); renderList(); }
+function enterByEstatus(est){ _resetFiltros(); var s=document.getElementById("f-estatus"); if(s)s.value=est; showResults(); renderList(); }
+function buildHomeCards(){
+  let gh="";
+  for(const reino of ["fauna","flora"]) for(const g of GRUPOS[reino]){
+    const n=ESPECIES.filter(e=>e.grupo===g.k).length; if(!n) continue;
+    gh+=`<button class="hc-chip" data-g="${g.k}">${g.n}<b>${n.toLocaleString("es-ES")}</b></button>`;
+  }
+  const gc=document.getElementById("hc-grupos"); if(gc){ gc.innerHTML=gh; gc.querySelectorAll(".hc-chip").forEach(b=>b.onclick=()=>enterByGroup(b.dataset.g)); }
+  const cas=[...new Set(ESPECIES.flatMap(e=>(e.autonomico||[]).map(a=>a.ca)))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'es'));
+  const sel=document.getElementById("hc-ccaa"); if(sel){ sel.innerHTML='<option value="">Elegir comunidad autónoma…</option>'+cas.map(c=>`<option value="${c}">${c}</option>`).join(""); sel.onchange=()=>{ if(sel.value) enterByCCAA(sel.value); }; }
+  const cats=[["ceea-ep","En peligro","cat-ep"],["ceea-vu","Vulnerable","cat-vu"],["lesrpe","LESRPE",""],["eei","Invasoras",""],["auto","Protección autonómica",""]];
+  const cc=document.getElementById("hc-cats"); if(cc){ cc.innerHTML=cats.map(c=>`<button class="hc-chip ${c[2]}" data-est="${c[0]}">${c[1]}</button>`).join(""); cc.querySelectorAll(".hc-chip").forEach(b=>b.onclick=()=>enterByEstatus(b.dataset.est)); }
+}
+function _initHome(){ const bh=document.getElementById("back-home"); if(bh) bh.onclick=showLanding; const lm=document.getElementById("load-more"); if(lm) lm.onclick=loadMore; }
 
 /* --- Buscador --- */
 let _acHits=[], _acIdx=-1;
@@ -1463,6 +1573,7 @@ function filteredList(){
   const txt=norm((g('f-text')||'').trim()), reino=g('f-reino'), est=g('f-estatus');
   return ESPECIES.filter(e=>{
     if(grupoSel && e.grupo!==grupoSel) return false;
+    if(caSel && !((e.autonomico||[]).some(a=>a.ca===caSel))) return false;
     if(reino && e.reino!==reino) return false;
     if(txt && !(norm(e.cientifico).includes(txt)||norm(e.familia||'').includes(txt)||(e.comun||[]).some(c=>norm(c).includes(txt)))) return false;
     if(est){ const S=e.estatal||{};
@@ -1601,7 +1712,7 @@ function buildCCAAResumen(){
   cont.querySelector('#ca-csv').onclick=()=>{ const bl=_need(); if(bl) exportTablesCSV(bl,_selName(bl,'.csv')); };
   cont.querySelector('#ca-xlsx').onclick=()=>{ const bl=_need(); if(bl) exportTablesXLSX(bl,_selName(bl,'.xlsx')); };
 }
-buildTree(); renderList(); initLegislacion(); buildCCAAResumen(); initTableExports(); initTheme();
+buildTree(); buildHomeCards(); initLegislacion(); _initHome(); buildCCAAResumen(); initTableExports(); initTheme();
 (function(){ ["f-text","f-reino","f-estatus"].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener(el.tagName==="SELECT"?"change":"input", renderList); });
   const c=document.getElementById("f-csv"), x=document.getElementById("f-xlsx"); if(c)c.onclick=()=>exportSpeciesList("csv"); if(x)x.onclick=()=>exportSpeciesList("xlsx");
   const fp=document.getElementById("ficha-png"); if(fp) fp.onclick=exportFichaPNG;
