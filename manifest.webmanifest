@@ -2,7 +2,7 @@
   "id": "iberprotege",
   "name": "IberProtege — Estatus de protección de la biodiversidad ibérica",
   "short_name": "IberProtege",
-  "description": "Base consolidada del estatus de protección de la fauna y flora ibéricas (4.517 táxones): instrumentos internacional, europeo, estatal, autonómico y Lista Roja de la UICN.",
+  "description": "Base consolidada del estatus de protección de la fauna y flora ibéricas (4.765 táxones): instrumentos internacional, europeo, estatal, autonómico y Lista Roja de la UICN.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
