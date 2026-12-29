@@ -2,7 +2,7 @@
   "id": "iberprotege",
   "name": "IberProtege — Estatus de protección de la biodiversidad ibérica",
   "short_name": "IberProtege",
-  "description": "Estatus de protección de la fauna y flora de España (5.944 fichas): normas internacionales, europeas, estatales y autonómicas y listas rojas. El buscador cubre las 69.241 entradas de la Lista Patrón del MITECO.",
+  "description": "Estatus de protección de la fauna y flora de España (5.947 fichas): normas internacionales, europeas, estatales y autonómicas y listas rojas. El buscador cubre las 69.241 entradas de la Lista Patrón del MITECO.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
