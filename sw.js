@@ -1,5 +1,5 @@
 /* IberProtege — service worker (offline app shell). Las fotos de Wikimedia van por red. */
-const CACHE = 'iberprotege-v55';
+const CACHE = 'iberprotege-v56';
 const APP = ['./', './index.html'];                       // imprescindibles
 const RESTO = [
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
